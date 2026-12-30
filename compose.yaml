@@ -18,7 +18,7 @@ x-demo-auth: &demo-auth
 x-runtime: &runtime
   image: cataloggate-runtime:local
   build:
-    context: .
+    context: ./backend
     target: runtime
   init: true
 
@@ -32,7 +32,7 @@ services:
       POSTGRES_DB: cataloggate
     volumes:
       - postgres-secure-data:/var/lib/postgresql/data
-      - ./infra/postgres:/docker-entrypoint-initdb.d:ro
+      - ./backend/infra/postgres:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: [CMD, pg_isready, -h, 127.0.0.1, -U, cataloggate_migrator, -d, cataloggate]
       interval: 2s
@@ -49,7 +49,7 @@ services:
       MONGO_WORKER_PASSWORD: ${MONGO_WORKER_PASSWORD:?run node scripts/bootstrap.mjs}
     volumes:
       - mongo-secure-data:/data/db
-      - ./infra/mongo:/docker-entrypoint-initdb.d:ro
+      - ./backend/infra/mongo:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test:
         [CMD, mongosh, --quiet, --host, mongo, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
@@ -144,7 +144,7 @@ services:
   checks:
     profiles: [qa]
     build:
-      context: .
+      context: ./backend
       target: checks
     environment:
       <<: [*app-environment, *read-environment, *demo-auth]

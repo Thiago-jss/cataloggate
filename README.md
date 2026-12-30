@@ -19,7 +19,7 @@ A demo envia dois lotes fictícios, aguarda o worker e confere os resultados ant
 | Northwind  | Plano (`sku`, `stock`)                           |             1 | 3: estoque negativo e duas linhas com SKU duplicado |
 | Trailforge | Aninhado (`product.code`, `inventory.available`) |             1 |                                     1: SKU inválido |
 
-Em cada rejeição, a demo imprime a linha, os códigos e o item original. Depois, submete um lote válido, comprova que o operador não pode aprová-lo e publica com a credencial de revisor. As fixtures estão em [`fixtures/`](fixtures/). A API fica em `http://127.0.0.1:3180` e pode ser usada sem frontend. No exemplo, `NORTHWIND_OPERATOR_KEY` deve estar disponível na sua sessão local. Não cole a chave em arquivos versionados:
+Em cada rejeição, a demo imprime a linha, os códigos e o item original. Depois, submete um lote válido, comprova que o operador não pode aprová-lo e publica com a credencial de revisor. As fixtures estão em [`fixtures/`](backend/fixtures/). A API fica em `http://127.0.0.1:3180` e pode ser usada sem frontend. No exemplo, `NORTHWIND_OPERATOR_KEY` deve estar disponível na sua sessão local. Não cole a chave em arquivos versionados:
 
 ```sh
 curl -i http://127.0.0.1:3180/imports \

@@ -26,6 +26,7 @@ jobs:
       - name: HTTP and dependency integration tests
         run: docker compose -p cataloggate-ci run --rm --no-deps checks
       - name: Broker recovery and cache fallback
+        working-directory: backend
         run: npm run test:resilience
       - name: Show service logs on failure
         if: failure()
