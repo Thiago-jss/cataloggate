@@ -26,7 +26,7 @@ curl -i http://127.0.0.1:3180/imports \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer $NORTHWIND_OPERATOR_KEY" \
   -H 'Idempotency-Key: 9d9699c0-d2e6-4b1e-b013-6f3a2faf14af' \
-  --data-binary @fixtures/northwind.json
+  --data-binary @backend/fixtures/northwind.json
 ```
 
 | Rota                        | Resultado                                                                                                        |
@@ -82,7 +82,7 @@ A [CI](.github/workflows/ci.yml) também executa testes que **param e religam** 
 ```sh
 docker compose down
 docker compose -p cataloggate-qa up -d --build --wait
-env CATALOGGATE_TEST_PROJECT=cataloggate-qa npm run test:resilience
+env CATALOGGATE_TEST_PROJECT=cataloggate-qa npm --prefix backend run test:resilience
 docker compose -p cataloggate-qa down
 ```
 
