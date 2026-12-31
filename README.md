@@ -19,14 +19,14 @@ A demo envia dois lotes fictícios, aguarda o worker e confere os resultados ant
 | Northwind  | Plano (`sku`, `stock`)                           |             1 | 3: estoque negativo e duas linhas com SKU duplicado |
 | Trailforge | Aninhado (`product.code`, `inventory.available`) |             1 |                                     1: SKU inválido |
 
-Em cada rejeição, a demo imprime a linha, os códigos e o item original. Depois, submete um lote válido, comprova que o operador não pode aprová-lo e publica com a credencial de revisor. As fixtures estão em [`fixtures/`](fixtures/). A API fica em `http://127.0.0.1:3180` e pode ser usada sem frontend. No exemplo, `NORTHWIND_OPERATOR_KEY` deve estar disponível na sua sessão local. Não cole a chave em arquivos versionados:
+Em cada rejeição, a demo imprime a linha, os códigos e o item original. Depois, submete um lote válido, comprova que o operador não pode aprová-lo e publica com a credencial de revisor. As fixtures estão em [`fixtures/`](backend/fixtures/). A API fica em `http://127.0.0.1:3180` e pode ser usada sem frontend. No exemplo, `NORTHWIND_OPERATOR_KEY` deve estar disponível na sua sessão local. Não cole a chave em arquivos versionados:
 
 ```sh
 curl -i http://127.0.0.1:3180/imports \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer $NORTHWIND_OPERATOR_KEY" \
   -H 'Idempotency-Key: 9d9699c0-d2e6-4b1e-b013-6f3a2faf14af' \
-  --data-binary @fixtures/northwind.json
+  --data-binary @backend/fixtures/northwind.json
 ```
 
 | Rota                        | Resultado                                                                                                        |
@@ -82,7 +82,7 @@ A [CI](.github/workflows/ci.yml) também executa testes que **param e religam** 
 ```sh
 docker compose down
 docker compose -p cataloggate-qa up -d --build --wait
-env CATALOGGATE_TEST_PROJECT=cataloggate-qa npm run test:resilience
+env CATALOGGATE_TEST_PROJECT=cataloggate-qa npm --prefix backend run test:resilience
 docker compose -p cataloggate-qa down
 ```
 
